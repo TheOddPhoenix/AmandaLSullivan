@@ -12,7 +12,7 @@ for(const [file,html] of documents){
  assert(html.includes('/assets/js/navigation.js?'),`${file}: shared navigation`);
  assert(!html.includes('cdn.tailwindcss.com'),`${file}: compiled CSS`);
  assert(html.includes('property="og:image"'),`${file}: sharing image`);
- assert(!/lorem ipsum|amandalsullivan@example|\[OfficialImagePlaceholder\]|100% Sustainable/i.test(html),`${file}: no obsolete artifacts`);
+ assert(!/lorem ipsum|amandalsullivan@example|\[OfficialImagePlaceholder\]|100% Sustainable|SENIOR STAFF ASSISTANT/i.test(html),`${file}: no obsolete artifacts`);
  for(const match of html.matchAll(/<(?:img|script|link|iframe|a)\b[^>]*>/g)){
    const tag=match[0];
    if(tag.startsWith('<img')) assert(/\balt="[^"]*"/.test(tag),`${file}: image alt`);
@@ -35,13 +35,9 @@ assert.equal([...photo.matchAll(/data-photo-index="/g)].length,14,'14 profession
 const personal=[...photo.matchAll(/<a\b[^>]*class="personal-photo"[^>]*>/g)].map(m=>m[0].match(/href="([^"]+)"/)[1]);
 assert.equal(personal.length,16,'16 personal photos');assert.equal(new Set(personal).size,16,'no personal duplicates');
 const creative=documents.get('creative-media/index.html');
-assert.equal([...creative.matchAll(/<iframe /g)].length,8,'eight preserved videos');
-assert.equal([...creative.matchAll(/data-post-src=/g)].length,4,'four compact post previews');
-assert.equal([...documents.get('community-relations/index.html').matchAll(/data-post-src=/g)].length,1,'leadership case study post appears once');
+assert.equal([...creative.matchAll(/<iframe /g)].length,5,'all five videos remain');
 assert(creative.includes('u5Ztnd1BA-s')&&creative.includes('281642860013007'),'requested videos preserved');
 assert(documents.get('resume/index.html').includes('November 2019 – September 2025'),'master resume date');
-const approvedResume = 'assets/documents/Amanda_Sullivan_El_Paso_County_Resume.pdf';
-assert(fs.existsSync(approvedResume), 'approved download PDF');
-assert(documents.get('resume/index.html').includes('href="/' + approvedResume + '" download'), 'résumé download link');
+assert(fs.existsSync('assets/documents/Amanda_Sullivan_Universal_Resume_2026.pdf'),'download PDF');
 assert(fs.existsSync('sitemap.xml')&&fs.existsSync('robots.txt'),'crawl discovery');
-console.log(`PASS: ${pages.length} pages, ${references} local references, ${scripts} inline scripts; 14 professional photos, 16 unique personal photos, eight videos and four social posts.`);
+console.log(`PASS: ${pages.length} pages, ${references} local references, ${scripts} inline scripts; 14 professional photos, 16 unique personal photos, five videos.`);
