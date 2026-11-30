@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const pages=['index.html','about/index.html','community-relations/index.html','photography/index.html','writing/index.html','creative-media/index.html','resume/index.html','web-development/index.htm'];
+const pages=['index.html','community-relations/index.html','photography/index.html','writing/index.html','creative-media/index.html','resume/index.html','web-development/index.htm'];
 const root=process.cwd(), documents=new Map(pages.map(p=>[p,fs.readFileSync(p,'utf8')]));
 let references=0, scripts=0;
 for(const [file,html] of documents){
@@ -35,9 +35,14 @@ assert.equal([...photo.matchAll(/data-photo-index="/g)].length,14,'14 profession
 const personal=[...photo.matchAll(/<a\b[^>]*class="personal-photo"[^>]*>/g)].map(m=>m[0].match(/href="([^"]+)"/)[1]);
 assert.equal(personal.length,16,'16 personal photos');assert.equal(new Set(personal).size,16,'no personal duplicates');
 const creative=documents.get('creative-media/index.html');
-assert.equal([...creative.matchAll(/<iframe /g)].length,5,'all five videos remain');
-assert(creative.includes('u5Ztnd1BA-s')&&creative.includes('281642860013007'),'requested videos preserved');
+assert.equal([...creative.matchAll(/<iframe /g)].length,14,'14 confirmed Facebook videos are presented');
+assert(creative.includes('313267397109303')&&creative.includes('3069154260035846')&&creative.includes('257661326563248'),'confirmed series featured');
+assert(creative.includes('1080683579712233')&&creative.includes('863014997718730')&&creative.includes('976452763093464'),'observance and Fire Prevention videos featured');
+assert(creative.includes('281642860013007')&&creative.includes('716769642344683'),'DES and Dentists Day videos featured');
+assert(!creative.includes('dvidshub.net'),'obsolete video sources removed');
+assert(!documents.get('index.html').includes('href="/about/"'),'retired About links removed');
+assert(!documents.get('community-relations/index.html').includes('id="scout-visits"'),'redundant Scout profile removed');
 assert(documents.get('resume/index.html').includes('November 2019 – September 2025'),'master resume date');
 assert(fs.existsSync('assets/documents/Amanda_Sullivan_Universal_Resume_2026.pdf'),'download PDF');
 assert(fs.existsSync('sitemap.xml')&&fs.existsSync('robots.txt'),'crawl discovery');
-console.log(`PASS: ${pages.length} pages, ${references} local references, ${scripts} inline scripts; 14 professional photos, 16 unique personal photos, five videos.`);
+console.log(`PASS: ${pages.length} pages, ${references} local references, ${scripts} inline scripts; 14 professional photos, 16 unique personal photos, 14 featured videos.`);
