@@ -46,6 +46,26 @@
       outline-offset: 4px;
     }
 
+    /* Restrained divider and compact homepage evidence row. */
+    #home .hero-divider {
+      height: 1px;
+      width: 100%;
+      max-width: 42rem;
+      background-color: rgba(182, 138, 59, 0.48);
+    }
+    #home .hero-evidence {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.125rem;
+      row-gap: 1.25rem;
+    }
+    #home .hero-evidence > div { row-gap: .4rem; }
+    #home .hero-evidence dt { font-size: .78rem; line-height: 1.45; }
+    #home .hero-evidence dd { font-size: clamp(1.45rem, 2.1vw, 1.85rem) !important; }
+    @media (min-width: 640px) {
+      #home .hero-evidence { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
     /* Homepage refinements retain the existing brand palette. */
     main { overflow-wrap: anywhere; }
     dl > div { display: flex; flex-direction: column; }
@@ -126,8 +146,22 @@
           <h1 class="font-serif text-3xl sm:text-4xl md:text-[46px] leading-[1.15] text-warmIvory tracking-[0.03em]">AMANDA SULLIVAN</h1>
           <p class="text-sm sm:text-sm text-lightGold font-medium leading-relaxed tracking-[0.08em]">PUBLIC RELATIONS | STRATEGIC COMMUNICATIONS | PROGRAM &amp; OPERATIONS MANAGEMENT</p>
           <p class="text-sm sm:text-base text-mutedIvory leading-relaxed max-w-3xl">I'm a public relations and communications professional whose work connects storytelling with program delivery. My experience includes award-winning photography, journalism, social media production, and community programs serving thousands of students. I develop content, coordinate complex projects, and build the processes and partnerships needed to deliver them.</p>
-          <dl class="hero-evidence flex flex-wrap gap-x-8 gap-y-5"><div><dt>Published articles across Army roles</dt><dd>150+</dd></div><div><dt>Students reached through Read Across America</dt><dd>18,000+</dd></div><div><dt>Videos produced</dt><dd>50+</dd></div></dl>
-          <div class="flex flex-wrap gap-6 pt-2"><a href="#community-relations" class="inline-block text-xs font-semibold text-lightGold hover:text-warmIvory tracking-[0.12em] uppercase border-b border-antiqueGold pb-1">EXPLORE MY WORK</a><a href="/resume/" class="inline-block text-xs font-semibold text-lightGold hover:text-warmIvory tracking-[0.12em] uppercase border-b border-antiqueGold pb-1">VIEW RÉSUMÉ</a></div>
+          <div>
+            <a href="/resume/" class="inline-block text-xs font-semibold text-lightGold hover:text-warmIvory tracking-[0.12em] uppercase border-b border-antiqueGold pb-1">VIEW RÉSUMÉ</a>
+          </div>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <dl class="hero-evidence">
+            <div><dt>Published articles</dt><dd>150+</dd></div>
+            <div><dt>Students reached</dt><dd>18,000+</dd></div>
+            <div><dt>Videos produced</dt><dd>50+</dd></div>
+            <div><dt>Published photographs</dt><dd>3,700+</dd></div>
+          </dl>
+          <nav aria-label="Jump to portfolio sections" class="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
+            <a href="#community-relations" class="text-xs sm:text-sm font-semibold text-lightGold hover:text-warmIvory hover:underline underline-offset-4 focus-visible:underline">COMMUNITY RELATIONS</a>
+            <a href="#photography" class="text-xs sm:text-sm font-semibold text-lightGold hover:text-warmIvory hover:underline underline-offset-4 focus-visible:underline">PHOTOGRAPHY</a>
+            <a href="#writing" class="text-xs sm:text-sm font-semibold text-lightGold hover:text-warmIvory hover:underline underline-offset-4 focus-visible:underline">WRITING</a>
+            <a href="#creative-media" class="text-xs sm:text-sm font-semibold text-lightGold hover:text-warmIvory hover:underline underline-offset-4 focus-visible:underline">CREATIVE &amp; DIGITAL MEDIA</a>
+          </nav>
         </div>
         <div class="block lg:col-span-4 relative w-full max-w-[360px] justify-self-center lg:justify-self-end self-start bg-charcoal border border-forestGreen/50">
           <div class="p-3">
