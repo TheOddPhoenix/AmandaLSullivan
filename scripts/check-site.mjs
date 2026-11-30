@@ -35,7 +35,9 @@ assert.equal([...photo.matchAll(/data-photo-index="/g)].length,14,'14 profession
 const personal=[...photo.matchAll(/<a\b[^>]*class="personal-photo"[^>]*>/g)].map(m=>m[0].match(/href="([^"]+)"/)[1]);
 assert.equal(personal.length,16,'16 personal photos');assert.equal(new Set(personal).size,16,'no personal duplicates');
 const creative=documents.get('creative-media/index.html');
-assert.equal([...creative.matchAll(/<iframe /g)].length,14,'14 confirmed Facebook videos are presented');
+assert.equal([...creative.matchAll(/class="fb-video"/g)].length,14,'14 confirmed Facebook videos are presented');
+assert.equal([...creative.matchAll(/data-show-text="true"/g)].length,14,'original Facebook post text enabled for all videos');
+assert(!creative.includes('height:520px'),'Facebook embeds do not use fixed-height black containers');
 assert(creative.includes('313267397109303')&&creative.includes('3069154260035846')&&creative.includes('257661326563248'),'confirmed series featured');
 assert(creative.includes('1080683579712233')&&creative.includes('863014997718730')&&creative.includes('976452763093464'),'observance and Fire Prevention videos featured');
 assert(creative.includes('281642860013007')&&creative.includes('716769642344683'),'DES and Dentists Day videos featured');
