@@ -83,6 +83,11 @@ main p.text-sm, main li.text-sm { font-size: 1rem; }
 main .text-xs.text-mutedIvory { font-size: .875rem; }
 main dd { font-size: clamp(2rem, 3.5vw, 3rem) !important; line-height: 1.2; }
 main dt, .hero-evidence dt { max-width: 19rem; font-size: .875rem; color: rgba(237,233,227,.8); }
+/* Separate the number from its caption across all portfolio statistic blocks. */
+main dl > div { row-gap: .65rem; }
+main dl > div > dt { margin-top: 0 !important; line-height: 1.5; }
+main article li > span.font-serif + span { display: block; margin-top: .65rem; }
+#digital-communications article div > span.font-serif { display: block; margin-bottom: .65rem; }
 .hero-evidence dd { order: -1; color: #C6A76D; font-family: 'Libre Baskerville', serif; }
 main article[id] { scroll-margin-top: 7rem; }
 main article[id] > div > ul > li > span.font-serif { font-size: 2rem; line-height: 1.3; }
